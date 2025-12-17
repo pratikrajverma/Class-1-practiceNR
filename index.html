@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  React</title>
+</head>
+<body>
+    <div id="root">
+
+
+    </div>
+
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+
+     <!-- crossorigin ek छोटा सा attribute है jo browser ko batata है ki ye file (script) kisi दूसरे domain se aa रही है — jaise CDN (unpkg). -->
+     <!-- Yaha React library unpkg.com se aa रही है, tumhari local file se nahi — isliye browser ko batana padta है ki kaise handle kare. -->
+
+
+     <script>
+        const heading = React.createElement('h1', {}, "React!")
+     
+        console.log(heading)
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'))
+        
+        root.render(heading)
+        
+        heading.props.children = 'hello ji kaise ho sare'
+        console.log(heading.props.children)
+        root.render(heading)
+     </script>
+
+
+</body>
+</html>
